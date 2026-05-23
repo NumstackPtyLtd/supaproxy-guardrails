@@ -74,11 +74,16 @@ export class LlmGuardrail implements GuardrailPlugin {
 
       const data = await res.json() as { choices: Array<{ message: { content: string } }> }
       const content = data.choices?.[0]?.message?.content || ''
-      const parsed = JSON.parse(content) as {
+      let parsed: {
         action: string
         modifications?: Array<{ find: string; replace: string; reason: string }>
         reason?: string
         annotations?: string[]
+      }
+      try {
+        parsed = JSON.parse(content)
+      } catch {
+        return { action: 'continue', annotations: ['llm-guard:parse-error, failing open'] }
       }
 
       if (parsed.action === 'block') {

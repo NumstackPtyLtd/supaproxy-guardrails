@@ -15,6 +15,9 @@ export type {
   PluginSource,
 } from './types.js'
 
+// Errors
+export { PluginNotFoundError } from './errors.js'
+
 // Registry (pre/post-LLM pipeline)
 export { GuardrailRegistry, registry } from './registry.js'
 

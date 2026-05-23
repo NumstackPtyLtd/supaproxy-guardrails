@@ -1,4 +1,5 @@
 import type { GuardrailPlugin, GuardrailStage } from './types.js'
+import { PluginNotFoundError } from './errors.js'
 
 export class GuardrailRegistry {
   private readonly plugins = new Map<string, GuardrailPlugin>()
@@ -13,7 +14,7 @@ export class GuardrailRegistry {
 
   get(id: string): GuardrailPlugin {
     const plugin = this.plugins.get(id)
-    if (!plugin) throw new Error(`Guardrail plugin not found: ${id}`)
+    if (!plugin) throw new PluginNotFoundError(id)
     return plugin
   }
 

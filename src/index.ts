@@ -30,6 +30,9 @@ export { PII_FILTER_ICON } from './icons.js'
 // Plugins (pre/post-LLM pipeline)
 export { PatternGuardrail, patternGuardrail } from './pattern/index.js'
 export { LlmGuardrail } from './llm/index.js'
+export { GroundingGuardrail } from './grounding/index.js'
+export { findUngroundedClaims } from './grounding/detect.js'
+export type { UngroundedClaim, UngroundedClaimType } from './grounding/detect.js'
 export { BUILT_IN_RULES } from './pattern/rules.js'
 
 // Execution rails (tool call validation)
@@ -44,7 +47,9 @@ export { RetrievalRailRegistry, InjectionSanitiser, sanitiseToolOutput } from '.
 // Pipeline plugins
 import { registry } from './registry.js'
 import { PatternGuardrail } from './pattern/index.js'
+import { GroundingGuardrail } from './grounding/index.js'
 registry.register(new PatternGuardrail())
+registry.register(new GroundingGuardrail())
 
 // Execution rail plugins
 import { executionCatalogue } from './catalogue.js'

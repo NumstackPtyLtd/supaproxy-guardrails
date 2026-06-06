@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.8.0] - 2026-06-07
+
+### Added
+- `GroundingGuardrail` (`grounding-guard`): a post-LLM guard that checks an answer against the knowledge base and tool results and stops invented facts such as a currency that was never provided. Driven by the workspace grounding level passed in `metadata.grounding` (`strict` blocks, `grounded` flags, `open` is inert), with the grounding text in `metadata.knowledgeContext`.
+- `findUngroundedClaims(answer, context)` helper and the `UngroundedClaim` / `UngroundedClaimType` types: deterministic detection of ungrounded currencies, monetary amounts, and percentages.
+- `GroundingGuardrail` auto-registers into the pipeline registry.
+
 ## [0.6.0] - 2026-05-14
 
 ### Added
